@@ -20,8 +20,8 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
-  @font-face { font-family: Inter; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/inter-400.woff2") format("woff2"); }
-  @font-face { font-family: Inter; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/inter-600.woff2") format("woff2"); }
+  @font-face { font-family: Geist; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/geist-600.woff2") format("woff2"); }
+  @font-face { font-family: Geist; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/geist-400.woff2") format("woff2"); }
   :root { --bg: #fff; --fg: #000; }
   * { box-sizing: border-box; }
   html { font-size: 14px; scrollbar-gutter: stable; }
@@ -34,7 +34,7 @@
     align-items: flex-start;
     background: var(--bg);
     color: var(--fg);
-    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    font-family: Geist, ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
   }
@@ -79,15 +79,12 @@
   .projects .body a { color: inherit; }
   .projects .body p { margin: 0 0 0.75rem; }
   .projects .link { font-size: 0.8rem; color: color-mix(in srgb, var(--fg) 60%, transparent); text-decoration: none; }
-  .projects .link:hover, .projects .link:focus-visible { color: var(--fg); }
   footer { margin-top: auto; padding-top: 3.5rem; font-size: 10px; line-height: 1.7; color: color-mix(in srgb, var(--fg) 60%, transparent); }
   footer p { margin: 0; }
   footer span, footer a { white-space: nowrap; }
   footer a { color: inherit; text-decoration: none; }
-  footer a:hover, footer a:focus-visible { color: var(--fg); }
   .mark { white-space: nowrap; }
   a.mail { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; }
-  a.mail:hover, a.mail:focus-visible { opacity: 0.6; }
   .mark svg { width: 1.5rem; height: 0.9rem; margin-right: 0.4rem; vertical-align: -0.1rem; overflow: visible; }
   .legal p { margin: 0 0 1rem; }
   .legal h2 { margin: 2rem 0 0.5rem; }
@@ -97,12 +94,19 @@
   .legal p a { color: var(--fg); text-underline-offset: 3px; }
   .legal footer p { margin: 0; }
   .legal footer a { color: inherit; text-decoration: none; }
-  .legal footer a:hover, .legal footer a:focus-visible { color: var(--fg); }
+  /* Fælles: navigation og links */
+  .nav { display: flex; margin: 0 0 3.5rem; }
+  .nav a { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--fg); text-decoration: none; }
+  .nav a:hover, .nav a:focus-visible { opacity: 0.6; }
+  .nav svg { width: 1.5rem; height: 0.9rem; flex-shrink: 0; overflow: visible; }
+  main a:not(.nav a), main .projects .link, footer a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  main a:not(.nav a):hover, main a:not(.nav a):focus-visible, footer a:hover, footer a:focus-visible { text-decoration: none; }
 </style>
 </head>
 <body>
 <main>
-  <h1 class="intro"><span class="mark"><svg viewBox="0 0 32 19" aria-hidden="true"><rect x="0.75" y="0.75" width="30.5" height="17.5" rx="8.75" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="9.5" cy="9.5" r="5" fill="currentColor"/></svg>OffMode</span> er et digitalt værksted, der bygger løsninger med AI. Skriv til <a class="mail" href="mailto:kim@offmode.co?subject=Gratis%20snak&amp;body=Hej%20Kim%2C%0A%0AJeg%20bruger%20for%20meget%20tid%20p%C3%A5%20%E2%80%A6%0A%0A">kim@offmode.co</a>, hvis du har en idé, vi skal udvikle sammen, eller bare mangler flere timer i ugen.</h1>
+    <nav class="nav"><a href="./" aria-label="OffMode – til forsiden"><svg viewBox="0 0 32 19" aria-hidden="true"><rect x="0.75" y="0.75" width="30.5" height="17.5" rx="8.75" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="9.5" cy="9.5" r="5" fill="currentColor"/></svg>OffMode</a></nav>
+  <h1 class="intro">Et digitalt værksted, der bygger løsninger med AI. Skriv til <a class="mail" href="mailto:kim@offmode.co?subject=Gratis%20snak&amp;body=Hej%20Kim%2C%0A%0AJeg%20bruger%20for%20meget%20tid%20p%C3%A5%20%E2%80%A6%0A%0A">kim@offmode.co</a>, hvis du har en idé, vi skal udvikle sammen, eller bare mangler flere timer i ugen.</h1>
   <section>
     <div class="projects">
       <details>
