@@ -13,91 +13,82 @@
   :root { --bg: #fff; --fg: #000; --muted: color-mix(in srgb, var(--fg) 60%, transparent); }
   * { box-sizing: border-box; }
   html { font-size: 14px; scrollbar-gutter: stable; }
-  @media (max-width: 479px) { main { max-width: none !important; } }
-  body { margin: 0; min-height: 100vh; display: flex; justify-content: center; align-items: flex-start; background: var(--bg); color: var(--fg); font-family: Geist, ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  body { margin: 0; min-height: 100vh; display: flex; justify-content: center; align-items: flex-start; background: var(--bg); color: var(--fg); font: 1rem/1.5 Geist, ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
   main { width: 100%; max-width: 400px; min-height: 100vh; display: flex; flex-direction: column; padding: 3rem 1.5rem 2rem; }
-  h1 { font-size: 1rem; font-weight: 400; margin: 0; }
-  .mark { white-space: nowrap; color: inherit; text-decoration: none; }
-  .mark svg { width: 1.5rem; height: 0.9rem; margin-right: 0.4rem; vertical-align: -0.1rem; overflow: visible; }
-  section { margin-top: 3.5rem; }
-  h2 { font-size: 0.8rem; font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 0 0 1.25rem; }
-  article { margin: 0 0 2.25rem; }
-  article:last-child { margin-bottom: 0; }
-  h3 { font-size: 0.8rem; font-weight: 400; letter-spacing: 0.04em; color: var(--muted); margin: 0 0 0.5rem; }
-  .num { display: inline-block; width: 1.5rem; }
-  article p { margin: 0; }
-  .notes ul { list-style: none; margin: 0; padding: 0; font-size: 0.8rem; color: var(--muted); }
-  .notes a { color: inherit; text-underline-offset: 2px; text-decoration-thickness: 1px; }
-  .notes li:last-child { margin-bottom: 0; }
-  .notes + footer { padding-top: 3.5rem; }
-  .notes li { margin: 0 0 0.5rem; }
-  footer { margin-top: auto; padding-top: 6rem; font-size: 10px; line-height: 1.7; color: var(--muted); }
-  footer p { margin: 0; }
-  footer span, footer a { white-space: nowrap; }
-  footer a { color: inherit; text-decoration: none; }
-  /* Fælles: navigation og links */
+  @media (max-width: 479px) { main { max-width: none; } }
+  h1, h2, h3, p, ul { font: inherit; margin: 0; padding: 0; }
+  ul { list-style: none; }
+  a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  a:hover, a:focus-visible { text-decoration: none; }
   .nav { display: flex; margin: 0 0 3.5rem; }
-  .nav a { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--fg); text-decoration: none; }
+  .nav a { display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none; }
   .nav a:hover, .nav a:focus-visible { opacity: 0.6; }
   .nav svg { width: 1.5rem; height: 0.9rem; flex-shrink: 0; overflow: visible; }
-  main a:not(.nav a), main .projects .link, footer a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
-  main a:not(.nav a):hover, main a:not(.nav a):focus-visible, footer a:hover, footer a:focus-visible { text-decoration: none; }
+  .muted { color: var(--muted); }
+  .block { margin-top: 3.5rem; }
+  .block > h2 { color: var(--muted); margin: 0 0 1.75rem; }
+  .item { margin: 0 0 1.75rem; }
+  .item:last-child { margin-bottom: 0; }
+  .label { color: var(--muted); margin: 0 0 0.35rem; }
+  .num { display: inline-block; width: 1.5rem; }
+  .item p + p, .item p + ul, .item ul + p { margin-top: 0.75rem; }
+  .list { margin-top: 1.5rem; }
+  .notes li + li { margin-top: 0.5rem; }
+  footer { margin-top: auto; padding-top: 3.5rem; color: var(--muted); }
+  footer span, footer a { white-space: nowrap; }
 </style>
 </head>
 <body>
 <main>
   <nav class="nav"><a href="../" aria-label="OffMode – til forsiden"><svg viewBox="0 0 32 19" aria-hidden="true"><rect x="0.75" y="0.75" width="30.5" height="17.5" rx="8.75" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="9.5" cy="9.5" r="5" fill="currentColor"/></svg>OffMode</a></nav>
   <h1>Mindre er nok</h1>
-
-  <section class="numbered">
+  <section class="block">
     <h2>Hvorfor</h2>
-    <article>
-      <h3><span class="num">1</span>Tiden</h3>
+    <article class="item">
+      <h3 class="label"><span class="num">1</span>Tiden</h3>
       <p>Den time, du giver skærmen,<br>får du aldrig igen.<br>Den hørte til søvnen.<br>Den hørte til dem, du holder af.</p>
     </article>
-    <article>
-      <h3><span class="num">2</span>Tilstedeværelse</h3>
+    <article class="item">
+      <h3 class="label"><span class="num">2</span>Tilstedeværelse</h3>
       <p>Den, der altid tjekker,<br>er aldrig helt her.<br>Kedsomhed er ikke tomhed.<br>Det er jorden, idéerne gror i.</p>
     </article>
-    <article>
-      <h3><span class="num">3</span>Strømmen</h3>
+    <article class="item">
+      <h3 class="label"><span class="num">3</span>Strømmen</h3>
       <p>Strømmen har ingen bund.<br>Den er bygget sådan.<br>Det er ikke viljen, du mangler.<br>Du står over for dem, der lever af din opmærksomhed.</p>
     </article>
-    <article>
-      <h3><span class="num">4</span>Skoven</h3>
+    <article class="item">
+      <h3 class="label"><span class="num">4</span>Skoven</h3>
       <p>Intet barn går alene i skoven om natten.<br>Nettet er en skov uden stier.<br>Giv dem frihed i verden.<br>Vær varsom med friheden på skærmen.</p>
     </article>
-    <article>
-      <h3><span class="num">5</span>Spejlet</h3>
+    <article class="item">
+      <h3 class="label"><span class="num">5</span>Spejlet</h3>
       <p>Barnet hører ikke, hvad du siger.<br>Det ser, hvad du gør.<br>Læg telefonen ned,<br>så lærer det mere end af tusind regler.</p>
     </article>
   </section>
-
-  <section class="numbered">
+  <section class="block">
     <h2>Vejen</h2>
-    <article>
-      <h3><span class="num">1</span>Slip forbindelsen</h3>
+    <article class="item">
+      <h3 class="label"><span class="num">1</span>Slip forbindelsen</h3>
       <p>En telefon, der kun kan ringe,<br>kalder ikke på dig.<br>Fjern det, der trækker.<br>Behold det, der forbinder.</p>
     </article>
-    <article>
-      <h3><span class="num">2</span>Afstand</h3>
+    <article class="item">
+      <h3 class="label"><span class="num">2</span>Afstand</h3>
       <p>Det, du ikke ser,<br>griber du ikke efter.<br>Giv telefonen et hjem i entréen.<br>Lad soveværelset være til søvn.</p>
     </article>
-    <article>
-      <h3><span class="num">3</span>Én ting</h3>
+    <article class="item">
+      <h3 class="label"><span class="num">3</span>Én ting</h3>
       <p>Kogebogen kan kun én ting.<br>Derfor er den nok.<br>Kalenderen på væggen, kameraet i hånden.<br>Hver gang telefonen ikke er nødvendig, er der én fristelse mindre.</p>
     </article>
-    <article>
-      <h3><span class="num">4</span>Uden farve</h3>
+    <article class="item">
+      <h3 class="label"><span class="num">4</span>Uden farve</h3>
       <p>Farver fanger øjet.<br>Tag dem væk,<br>så bliver det, der lokkede,<br>bare et redskab.</p>
     </article>
-    <article>
-      <h3><span class="num">5</span>Tillid</h3>
+    <article class="item">
+      <h3 class="label"><span class="num">5</span>Tillid</h3>
       <p>Ingen mur beskytter som tillid.<br>Tal om nettet, før det bliver nødvendigt.<br>Det barn, der ikke frygter skæld ud,<br>kommer til dig, når noget føles forkert.</p>
     </article>
   </section>
-
-  <section class="notes">
+  <section class="block notes muted">
     <h2>Noter</h2>
     <ul>
       <li>Tre timer om dagen svarer til over 45 døgn om året.</li>
@@ -110,7 +101,6 @@
       <li>Fra 1. juli 2027 forventes Danmark at indføre en aldersgrænse på 15 år for sociale medier. <a href="https://via.ritzau.dk/pressemeddelelse/15141645/nu-kommer-aldersgraense-regering-og-aftalepartier-saetter-hardt-ind-mod-sociale-medier" target="_blank" rel="noopener">Ritzau&nbsp;↗</a></li>
     </ul>
   </section>
-
   <footer>
     <p><span>CVR 41929820</span> · <a href="../privatliv/">PRIVATLIV</a></p>
   </footer>
