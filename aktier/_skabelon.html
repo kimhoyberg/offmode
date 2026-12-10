@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aktier</title>
+<meta name="description" content="Aktier, jeg holder øje med, med aktuel kurs og den pris, jeg gerne vil købe til.">
+<link rel="icon" href="../favicon.png" type="image/png" sizes="64x64">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main>
+  <nav><a href="../" aria-label="Til forsiden"><svg viewBox="0 0 32 19" aria-hidden="true"><rect x="0.75" y="0.75" width="30.5" height="17.5" rx="8.75" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="9.5" cy="9.5" r="5" fill="currentColor"/></svg></a></nav>
+  <h1>Aktier</h1>
+  <section class="block">
+    <div class="stocks">
+      <span>Ticker</span><span>Kurs</span><span>Target</span>
+{{rows}}
+    </div>
+  </section>
+  <p class="block">{{status}}<br>Ikke finansiel rådgivning.</p>
+  <footer>
+    <p>OffMode, CVR 41929820, <a href="mailto:hey@kimhoyberg.com">hey@kimhoyberg.com</a>, <a href="../privatliv/">privatliv</a>.</p>
+  </footer>
+</main>
+</body>
+</html>

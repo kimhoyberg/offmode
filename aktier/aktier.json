@@ -1,0 +1,10 @@
+[
+  {"ticker": "AAPL", "yahoo": "AAPL",    "stooq": "aapl.us", "target": 300, "currency": "USD"},
+  {"ticker": "FTNT", "yahoo": "FTNT",    "stooq": "ftnt.us", "target": 150, "currency": "USD"},
+  {"ticker": "GOOG", "yahoo": "GOOG",    "stooq": "goog.us", "target": 260, "currency": "USD"},
+  {"ticker": "MSFT", "yahoo": "MSFT",    "stooq": "msft.us", "target": 420, "currency": "USD"},
+  {"ticker": "PLTR", "yahoo": "PLTR",    "stooq": "pltr.us", "target": 130, "currency": "USD"},
+  {"ticker": "SPCX", "yahoo": "SPCX",    "stooq": "spcx.us", "target": 110, "currency": "USD"},
+  {"ticker": "TSLA", "yahoo": "TSLA",    "stooq": "tsla.us", "target": 290, "currency": "USD"},
+  {"ticker": "VVSM", "yahoo": "VVSM.DE", "stooq": "vvsm.de", "target": 65,  "currency": "EUR"}
+]

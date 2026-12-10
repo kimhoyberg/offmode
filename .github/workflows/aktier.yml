@@ -1,0 +1,56 @@
+name: Aktiekurser
+
+on:
+  schedule:
+    - cron: "17 7-22 * * 1-5"  # hver time på hverdage, mens børserne i Europa og USA har åbent
+  workflow_dispatch:
+  push:
+    branches: [claude/epic-newton-4qkssb]
+    paths:
+      - aktier/aktier.json
+      - aktier/_skabelon.html
+      - .github/scripts/aktier.py
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: aktier
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Hent kurser og byg siden
+        id: fetch
+        continue-on-error: true  # siden skal stadig gemmes, så den kan vise, at kurserne er gamle
+        run: python3 .github/scripts/aktier.py
+
+      - name: Gem ændringer
+        id: commit
+        run: |
+          git add aktier/kurser.json aktier/index.html
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Opdater aktiekurser"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      # Et push fra Actions starter ikke selv en ny udgivelse, så den bestilles her
+      - name: Udgiv siden
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"
+
+      - name: Meld fejl, hvis ingen kurser kunne hentes
+        if: steps.fetch.outcome == 'failure'
+        run: exit 1

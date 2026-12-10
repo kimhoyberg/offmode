@@ -1,0 +1,29 @@
+@font-face { font-family: Inter; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/inter-400.woff2") format("woff2"); }
+
+:root { --fg: #000; --line: 1.6rem; --space: calc(2 * var(--line)); }
+* { box-sizing: border-box; }
+html { font-size: 14px; scrollbar-gutter: stable; }
+body { margin: 0; display: flex; justify-content: center; background: #fff; color: var(--fg); font: 400 1rem/1.6 Inter, ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+main { width: 100%; max-width: 400px; min-height: 100vh; display: flex; flex-direction: column; padding: var(--space) 1.5rem; }
+@media (max-width: 479px) { main { max-width: none; } }
+
+h1, h2, h3, p, ul { font: inherit; margin: 0; padding: 0; }
+ul { list-style: none; }
+a { color: inherit; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--fg) 30%, transparent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover, a:focus-visible { text-decoration: none; }
+
+nav { margin-bottom: var(--space); }
+nav a { display: inline-flex; }
+nav a:hover, nav a:focus-visible { opacity: 0.6; }
+nav svg { width: 1.5rem; height: 0.9rem; overflow: visible; }
+
+.block { margin-top: var(--space); }
+.block > h2 { margin-bottom: var(--line); }
+.item + .item { margin-top: var(--line); }
+.item p + p, .item p + ul, .item ul + p { margin-top: 0.75rem; }
+.list li + li, .notes li + li { margin-top: 0.5rem; }
+
+.stocks { display: grid; grid-template-columns: 1fr auto auto; column-gap: 2rem; font-variant-numeric: tabular-nums; }
+.stocks span:nth-child(3n+2), .stocks span:nth-child(3n) { text-align: right; }
+
+footer { margin-top: auto; padding-top: var(--space); color: color-mix(in srgb, var(--fg) 60%, transparent); }
