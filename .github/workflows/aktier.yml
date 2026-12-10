@@ -40,6 +40,7 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git commit -m "Opdater aktiekurser"
+            git pull --rebase  # grenen kan have flyttet sig, mens kurserne blev hentet
             git push
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
