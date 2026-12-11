@@ -1,50 +1,50 @@
 {
   "AAPL": {
-    "price": 352.27,
+    "price": 341.43,
     "currency": "USD",
-    "time": "2026-12-09T21:00:01+00:00",
+    "time": "2026-12-10T21:00:01+00:00",
     "source": "yahoo"
   },
   "FTNT": {
-    "price": 175.81,
+    "price": 171.39,
     "currency": "USD",
-    "time": "2026-12-09T21:00:01+00:00",
+    "time": "2026-12-10T21:00:01+00:00",
     "source": "yahoo"
   },
   "GOOG": {
-    "price": 278.59,
+    "price": 268.34,
     "currency": "USD",
-    "time": "2026-12-09T21:00:01+00:00",
+    "time": "2026-12-10T21:00:01+00:00",
     "source": "yahoo"
   },
   "MSFT": {
-    "price": 457.89,
+    "price": 441.6,
     "currency": "USD",
-    "time": "2026-12-09T21:00:01+00:00",
+    "time": "2026-12-10T21:00:01+00:00",
     "source": "yahoo"
   },
   "PLTR": {
-    "price": 188.41,
+    "price": 180.87,
     "currency": "USD",
-    "time": "2026-12-09T21:00:00+00:00",
+    "time": "2026-12-10T21:00:00+00:00",
     "source": "yahoo"
   },
   "SPCX": {
-    "price": 137.98,
+    "price": 139.22,
     "currency": "USD",
-    "time": "2026-12-09T21:00:01+00:00",
+    "time": "2026-12-10T21:00:00+00:00",
     "source": "yahoo"
   },
   "TSLA": {
-    "price": 349.02,
+    "price": 347.87,
     "currency": "USD",
-    "time": "2026-12-09T21:00:00+00:00",
+    "time": "2026-12-10T21:00:00+00:00",
     "source": "yahoo"
   },
   "VVSM": {
-    "price": 74.52,
+    "price": 74.14,
     "currency": "EUR",
-    "time": "2026-12-10T12:13:13+00:00",
+    "time": "2026-12-10T16:36:06+00:00",
     "source": "yahoo"
   }
 }
